@@ -2,6 +2,16 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>/* 카카오톡 안에서는 발음 재생이 안 되므로 기본 브라우저로 넘김 */
+if(/KAKAOTALK/i.test(navigator.userAgent)){
+  var kkUrl="kakaotalk://web/openExternal?url="+encodeURIComponent(location.href);
+  location.href=kkUrl;
+  addEventListener("DOMContentLoaded",function(){
+    var a=document.createElement("a");a.href=kkUrl;a.textContent="🔊 소리가 나려면 여기를 눌러 크롬·사파리로 열어 주세요";
+    a.style.cssText="position:sticky;top:0;display:block;z-index:9999;background:#f15a24;color:#fff;font-weight:700;text-align:center;padding:14px 12px;text-decoration:none";
+    document.body.insertBefore(a,document.body.firstChild);
+  });
+}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>원팀영어 수능 영단어 1000</title>
 <meta name="claude:search" content="수능 빈출 영단어 1000개를 하루 5개씩 200일 동안 익히는 단어 학습 앱. 발음 듣기, 뜻 카드, 5문항 퀴즈, 이전 Day 단어로 만든 10문항 누적 복습 테스트와 오답노트를 제공한다. 흰 바탕에 주황과 검정 포인트의 깔끔한 모바일 화면. 단어장, 보카 앱, 플래시카드 앱과 비슷하다.">
