@@ -13,7 +13,7 @@ if(/KAKAOTALK/i.test(navigator.userAgent)){
   });
 }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>원팀영어 수능 영단어 1000</title>
+<title>Word On · 원팀영어 수능 영단어 1000</title>
 <meta name="claude:search" content="수능 빈출 영단어 1000개를 하루 5개씩 200일 동안 익히는 단어 학습 앱. 발음 듣기, 뜻 카드, 5문항 퀴즈, 이전 Day 단어로 만든 10문항 누적 복습 테스트와 오답노트를 제공한다. 흰 바탕에 주황과 검정 포인트의 깔끔한 모바일 화면. 단어장, 보카 앱, 플래시카드 앱과 비슷하다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap">
@@ -235,6 +235,47 @@ button:focus-visible,input:focus-visible,.day:focus-visible{outline:2px solid va
 .pop{animation:pop .35s ease}
 @keyframes pop{from{transform:translateY(8px)}to{transform:none;opacity:1}}
 .word .sy{display:inline-block;margin:0 .03em}.sy0{color:#f15a24}.sy1{color:#2b6ef2}.sycap{display:block;font:500 13px/1.4 var(--font-body,inherit);letter-spacing:0;color:#8a8a8a;margin-top:6px}
+
+/* ===== Word On 로고 ===== */
+.wo{display:flex;align-items:center;justify-content:center;gap:.24em;background:#1B2236;color:#8F99B5;font-family:"Outfit","Pretendard",system-ui,sans-serif;font-weight:600;font-size:20px;line-height:1;letter-spacing:-.01em;padding:10px 12px;border-radius:16px;width:max-content;white-space:nowrap}
+.wo .on{display:inline-flex;align-items:baseline;color:#F2D9A6;text-shadow:0 0 .22em rgba(242,217,166,.6)}
+.wo svg{width:.8em;height:.8em;margin-right:.02em;position:relative;top:.045em;filter:drop-shadow(0 0 .12em rgba(242,217,166,.6))}
+.wo.big{font-size:48px;width:100%;padding:34px 0;border-radius:26px;margin:14px 0}
+.wobrand small{display:block;font-size:11.5px;color:var(--muted);margin:5px 0 0 4px;white-space:nowrap}
+.top{gap:8px}
+@media (max-width:380px){.wo:not(.big){font-size:17px;padding:9px 10px}.topr{gap:6px}.tab{padding:7px 9px!important}}
+
+/* ===== Word On 중고등 디자인 ===== */
+:root{--bg:#F6F7F9;--surface:#FFFFFF;--ink:#1B2236;--muted:#5D6576;--line:#E7EAF0;--accent:#25345C;--accent-soft:#E8ECF4;--hi:#25345C;--tile:#EFF1F5;--shadow:0 1px 2px rgba(27,34,54,.04),0 10px 28px rgba(27,34,54,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1320;--surface:#1A2031;--ink:#EEF0F5;--muted:#9AA2B5;--line:#2C3448;--accent:#4E67A8;--accent-soft:#26304D;--hi:#C9D5F5;--tile:#252D42;--good:#3CC58D;--good-soft:#163428;--bad:#FF6464;--bad-soft:#3A1C1C;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#0F1320;--surface:#1A2031;--ink:#EEF0F5;--muted:#9AA2B5;--line:#2C3448;--accent:#4E67A8;--accent-soft:#26304D;--hi:#C9D5F5;--tile:#252D42;--good:#3CC58D;--good-soft:#163428;--bad:#FF6464;--bad-soft:#3A1C1C;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);color-scheme:dark;}
+.logo{height:42px;border-radius:12px;padding:4px 6px}
+.brandrow{display:flex;align-items:center;min-width:0}
+.gear,.x,.tabs{border:0;box-shadow:var(--shadow)}
+.tab{padding:7px 11px;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent-soft);color:var(--hi)}
+.today{background:#25345C;border-radius:28px;box-shadow:0 14px 30px rgba(37,52,92,.22)}
+.today::after{border:0;background:#B08D57;width:34px;height:34px;right:38px;bottom:auto;top:54px;opacity:1;box-shadow:0 0 0 64px rgba(255,255,255,.05)}
+.today .eyebrow{color:#D5B985}
+.today .dayno small{color:#AAB4CF}
+.cta{border-radius:999px;box-shadow:0 10px 22px rgba(37,52,92,.2)}
+.today .cta{background:#fff;color:#25345C;box-shadow:0 10px 22px rgba(10,16,34,.25)}
+.cta.ghost{background:var(--surface);border:0;box-shadow:var(--shadow)}
+.cta[disabled]{box-shadow:none}
+.stat{border:0;box-shadow:var(--shadow);border-radius:22px}
+.day{border:1.5px solid transparent;background:var(--tile);border-radius:18px}
+.day.done{background:var(--accent-soft);color:var(--hi)}
+.day.done small{color:var(--hi)}
+.day.next{background:var(--accent-soft);color:var(--hi);border-color:#B08D57}
+.card,.q{border:0}
+.card{border-radius:32px}
+.row{border:0;box-shadow:var(--shadow);border-radius:20px}
+.opt{border-radius:20px}
+.pos,.stage-h .t{color:var(--hi)}
+.steps i.on,.dots i.on,.pager i.on{background:#B08D57}
+.q .play{box-shadow:0 10px 24px rgba(37,52,92,.28)}
+.sheet{border-radius:32px}
+.sy0{color:#9A7640}.sy1{color:#3F5FB0}
 </style>
 </head>
 <body>
@@ -407,11 +448,11 @@ function home(){
   <div class="sec-h"><h2>학습 지도</h2><span>이전 Day를 끝내야 다음 Day가 열려요</span></div>
   <div class="days">${grid}</div>
   ${limit<TOTAL_DAYS?`<button class="cta ghost more" id="showall">전체 ${TOTAL_DAYS}일 보기</button>`:""}
-  <p class="foot">원팀영어 · 수능 빈출 영단어 1000 · 학습 기록은 이 기기의 브라우저에 저장돼요</p>`;
+  <p class="foot">Word On · 원팀영어 · 학습 기록은 이 기기의 브라우저에 저장돼요</p>`;
 }
 function topbar(){
   const n=Object.keys(S.wrong).length;
-  return `<header class="top"><img class="logo" src="${LOGO}" alt="원팀영어">
+  return `<header class="top"><div class="wobrand"><div class="wo" role="img" aria-label="Word On"><span>Word</span><span class="on"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#F2D9A6"/><path d="M35 33A25 25 0 1 0 65 33M50 21V50" fill="none" stroke="#1B2236" stroke-width="10" stroke-linecap="round"/></svg>n</span></div><small>중고등 · 원팀영어</small></div>
   <div class="topr"><button class="gear" data-voice aria-label="발음 음성 설정">${ICON.voice}</button><nav class="tabs" role="tablist"><button class="tab" role="tab" data-tab="home" aria-selected="${TAB==="home"}">학습</button><button class="tab" role="tab" data-tab="wrong" aria-selected="${TAB==="wrong"}">오답노트${n?` ${n}`:""}</button></nav></div></header>`;
 }
 function wrongPage(){
@@ -420,7 +461,7 @@ function wrongPage(){
   return `${topbar()}
   <div class="stage-h"><div class="t">REVIEW</div><h1>오답노트</h1><p>퀴즈와 누적 테스트에서 틀린 단어가 모여요. 오답 테스트에서 맞히면 노트에서 빠져요.</p></div>
   ${items.length?`<button class="cta" id="wrongtest">오답 테스트 ${Math.min(CUM_N,items.length)}문제 풀기 ${ICON.arrow}</button><div class="list" style="margin-top:14px">${rows}</div>`:`<div class="empty">아직 틀린 단어가 없어요.<br>학습을 시작해 보세요.</div>`}
-  <p class="foot">원팀영어 · 수능 빈출 영단어 1000</p>`;
+  <p class="foot">Word On · 원팀영어</p>`;
 }
 
 /* ---------- 학습 플로우 ---------- */
@@ -617,7 +658,7 @@ document.getElementById("modal").addEventListener("keydown",e=>{
 
 /* ---------- 이름 입력 ---------- */
 function askName(){
-  $("#modal").innerHTML=`<div class="modal"><form class="sheet" id="nameform"><img src="${LOGO}" alt="원팀영어"><h2>수능 영단어 1000</h2><p>하루 5단어, 200일이면 수능 빈출 단어를 모두 익혀요.<br>이름을 입력하고 시작하세요.</p><label for="nm" class="hint" style="display:block;margin-bottom:6px">이름</label><input id="nm" maxlength="12" autocomplete="off" placeholder="예: 김원팀"><button class="cta" type="submit">시작하기</button></form></div>`;
+  $("#modal").innerHTML=`<div class="modal"><form class="sheet" id="nameform"><img src="${LOGO}" alt="원팀영어"><div class="wo big" role="img" aria-label="Word On"><span>Word</span><span class="on"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#F2D9A6"/><path d="M35 33A25 25 0 1 0 65 33M50 21V50" fill="none" stroke="#1B2236" stroke-width="10" stroke-linecap="round"/></svg>n</span></div><span class="pos">수능 영단어 1000</span><p>하루 5단어, 200일이면 수능 빈출 단어를 모두 익혀요.<br>이름을 입력하고 시작하세요.</p><label for="nm" class="hint" style="display:block;margin-bottom:6px">이름</label><input id="nm" maxlength="12" autocomplete="off" placeholder="예: 김원팀"><button class="cta" type="submit">시작하기</button></form></div>`;
   $("#nameform").addEventListener("submit",e=>{e.preventDefault();const v=$("#nm").value.trim();if(!v){$("#nm").focus();return}S.name=v;save();$("#modal").innerHTML="";render()});
   setTimeout(()=>{const i=$("#nm");if(i)i.focus()},50);
 }
