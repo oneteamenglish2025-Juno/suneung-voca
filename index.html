@@ -13,7 +13,7 @@ if(/KAKAOTALK/i.test(navigator.userAgent)){
   });
 }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Word On · 원팀영어 수능 영단어 1000</title>
+<title>워드온 · 원팀영어 수능 영단어 1000</title>
 <meta name="claude:search" content="수능 빈출 영단어 1000개를 하루 5개씩 200일 동안 익히는 단어 학습 앱. 발음 듣기, 뜻 카드, 5문항 퀴즈, 이전 Day 단어로 만든 10문항 누적 복습 테스트와 오답노트를 제공한다. 흰 바탕에 주황과 검정 포인트의 깔끔한 모바일 화면. 단어장, 보카 앱, 플래시카드 앱과 비슷하다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap">
@@ -313,7 +313,7 @@ let S=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 function nextDay(){for(let d=1;d<=TOTAL_DAYS;d++)if(!S.done[d])return d;return TOTAL_DAYS}
-const isOpen=d=>d===1||!!S.done[d-1]||!!S.done[d];
+const isOpen=d=>!!S.done[d]||((d===1||!!S.done[d-1])&&todayDone()===0);
 const dayWords=d=>WORDS.slice((d-1)*PER,d*PER);
 const doneCount=()=>Object.keys(S.done).length;
 const todayDone=()=>Object.values(S.done).filter(x=>x.date===today()).length;
@@ -423,29 +423,29 @@ function home(){
   const learned=doneCount()*PER, wrongN=Object.keys(S.wrong).length;
   const pct=Math.round(doneCount()/TOTAL_DAYS*100);
   const prev=dayWords(nd).map(w=>`<span class="chip">${esc(w.w)}</span>`).join("");
-  const td=todayDone();
+  const td=todayDone(), wait=!allDone&&td>0;
   const limit=SHOWALL?TOTAL_DAYS:Math.min(TOTAL_DAYS,Math.max(20,Math.ceil((nd+5)/5)*5));
   let grid="";
   for(let d=1;d<=limit;d++){
     const r=S.done[d], open=isOpen(d), cls=r?"done":(d===nd?"next":(open?"":"lock"));
-    const sub=r?(r.cum!=null?`누적 ${r.cum}/${r.cumN}`:`퀴즈 ${r.quiz}/5`):(d===nd?"오늘":"");
+    const sub=r?(r.cum!=null?`누적 ${r.cum}/${r.cumN}`:`퀴즈 ${r.quiz}/5`):(d===nd?(open?"오늘":"내일"):"");
     grid+=`<button class="day ${cls}" data-day="${d}" ${open?"":"disabled aria-disabled=\"true\""} aria-label="Day ${d}${r?" 완료":""}">${d}<small>${sub}</small></button>`;
   }
   return `
   ${topbar()}
-  <p class="hello">${S.name?`<b>${esc(S.name)}</b> 학생, `:""}${allDone?"1000단어를 모두 끝냈어요!":td>0?"오늘 학습을 마쳤어요. 한 Day 더 해도 좋아요.":"오늘의 단어 5개가 기다리고 있어요."}</p>
+  <p class="hello">${S.name?`<b>${esc(S.name)}</b> 학생, `:""}${allDone?"1000단어를 모두 끝냈어요!":td>0?"오늘 학습을 마쳤어요. 다음 Day는 내일 열려요.":"오늘의 단어 5개가 기다리고 있어요."}</p>
   <section class="today">
     <div class="eyebrow">${allDone?"COMPLETE":td>0?"NEXT":"TODAY"} · ${TIER[dayWords(nd)[0].t]}</div>
     <div class="dayno num">Day ${nd}<small> / ${TOTAL_DAYS}</small></div>
     <div class="preview">${prev}</div>
-    <button class="cta" data-start="${nd}">${S.done[nd]?"다시 학습하기":"학습 시작하기"} ${ICON.arrow}</button>
+    ${wait?`<button class="cta" disabled>Day ${nd}은 내일 열려요 🌙</button>`:`<button class="cta" data-start="${nd}">${S.done[nd]?"다시 학습하기":"학습 시작하기"} ${ICON.arrow}</button>`}
   </section>
   <div class="stats">
     <div class="stat"><div class="v num">${learned}<small>/1000</small></div><div class="k">익힌 단어</div><div class="bar"><i style="width:${pct}%"></i></div></div>
     <div class="stat"><div class="v num">${S.streak||0}<small>일</small></div><div class="k">연속 학습</div></div>
     <div class="stat"><div class="v num">${wrongN}<small>개</small></div><div class="k">오답노트</div></div>
   </div>
-  <div class="sec-h"><h2>학습 지도</h2><span>이전 Day를 끝내야 다음 Day가 열려요</span></div>
+  <div class="sec-h"><h2>학습 지도</h2><span>하루에 한 Day씩 열려요</span></div>
   <div class="days">${grid}</div>
   ${limit<TOTAL_DAYS?`<button class="cta ghost more" id="showall">전체 ${TOTAL_DAYS}일 보기</button>`:""}
   <p class="foot">Word On · 원팀영어 · 학습 기록은 이 기기의 브라우저에 저장돼요</p>`;
@@ -553,13 +553,13 @@ function stageResult(){
     ${F.mode==="day"?`<div class="scores"><div class="stat"><div class="v num">${F.quizScore}<small>/${F.quiz.length}</small></div><div class="k">오늘의 퀴즈</div></div><div class="stat"><div class="v num">${F.cum.length?F.cumScore:"-"}<small>${F.cum.length?"/"+F.cum.length:""}</small></div><div class="k">${F.cum.length?"누적 테스트":"누적은 Day 2부터"}</div></div></div>`:""}
   </div>
   ${wl.length?`<div class="sec-h"><h2>틀린 단어</h2><span>오답노트에 저장됐어요</span></div><div class="list">${rows}</div>`:""}
-  <div class="nav" style="margin-top:22px"><button class="cta ghost" data-exit>홈으로</button>${canNext?`<button class="cta" data-start="${F.day+1}">Day ${F.day+1} 이어서</button>`:""}</div>`;
+  <div class="nav" style="margin-top:22px"><button class="cta ghost" data-exit>홈으로</button>${canNext?`<button class="cta" data-start="${F.day+1}">Day ${F.day+1} 이어서</button>`:(F.mode==="day"&&F.day<TOTAL_DAYS?`<button class="cta" disabled>Day ${F.day+1}은 내일 열려요 🌙</button>`:"")}</div>`;
 }
 function finishDay(){
   if(F.mode==="day"){
     const t=today();
     if(S.last!==t){const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();S.streak=S.last===ys?(S.streak||0)+1:1;S.last=t}
-    S.done[F.day]={quiz:F.quizScore,cum:F.cum.length?F.cumScore:null,cumN:F.cum.length,date:t};
+    S.done[F.day]={quiz:F.quizScore,cum:F.cum.length?F.cumScore:null,cumN:F.cum.length,date:(S.done[F.day]||{}).date||t};
   }
   save();F.stage=4;
 }
